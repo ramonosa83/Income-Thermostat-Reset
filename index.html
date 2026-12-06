@@ -52,6 +52,7 @@
     margin-bottom: 20px;
   }
   em { font-style: italic; color: var(--gold-light); }
+  .veto-hello { max-width: 34rem; margin: 0 auto 28px; padding: 16px 20px; border: 1px solid rgba(200,175,120,.35); border-radius: 2px; background: rgba(200,175,120,.07); font-size: 17px; line-height: 1.6; }
 
   /* ===== HERO ===== */
   .hero {
@@ -374,7 +375,9 @@
       </svg>
     </div>
 
-    <h1>Your income keeps returning to the same number. It's not a mindset problem — <em>it's a set-point.</em></h1>
+    <p class="veto-hello" id="veto-hello" hidden></p>
+
+    <h1>Your income keeps returning to the same number. Your body has <em>a set-point for it.</em></h1>
 
     <p class="hero-sub">In one sitting — about forty minutes — find the number your body won't let you pass, understand why it set the thermostat there… and feel it move for the first time.</p>
 
@@ -402,7 +405,7 @@
 
     <div class="reveal">
       <p>Not with affirmations. Not with vision boards. Not with another journal.</p>
-      <p>I work with a woman I'll call D. Retired executive. Sharp as they come. She'd been through the big-name programs — some of them twice. Over a year in a mastermind. Months of tapping.</p>
+      <p>I work with a client named Dianne. She's a retired executive. Sharp as they come. She'd been through the big-name programs — some of them twice. Over a year in a mastermind. Months of tapping.</p>
       <p>You know what she told me?</p>
     </div>
 
@@ -431,7 +434,7 @@
       <p>So you say, <em>"Ramon, that's a nice theory. But I've bought the money-block programs before. Why would this be different?"</em></p>
       <p>Fair. Here's the difference.</p>
       <p>Every one of those programs started with your <strong>thoughts</strong> — and hoped the body would follow.</p>
-      <p>It never does. The body outranks the mind. Every single time.</p>
+      <p>It almost never does, because the body usually outranks the mind.</p>
       <p>This starts with the body. Which is why it takes 40 minutes instead of 40 days… because you're not trying to convince anything. You're locating a switch and flipping it.</p>
     </div>
   </div>
@@ -449,7 +452,7 @@
       <div class="feature-body">
         <h3>The Wedge</h3>
         <p class="meta">7-minute video</p>
-        <p>Seven minutes that finally answer the question you've been carrying for years: <em>"Why does this work for everyone but me?"</em> You'll walk out the other side knowing exactly why nothing stuck — and you'll stop blaming yourself for it. For most women, this is the first full exhale in a long time.</p>
+        <p>Seven minutes that finally answer the question you've been carrying for years: <em>"Why does this work for everyone but me?"</em> You'll walk out the other side knowing exactly why nothing stuck — and you'll stop blaming yourself for it. For most people, this is the first full exhale they've had in a long time.</p>
       </div>
     </div>
 
@@ -492,7 +495,7 @@
     <div class="card">
       <p class="eyebrow">Before you buy — one honest thing</p>
       <p>If you're brand new to this work — if you haven't yet done the books, the programs, the journaling — this isn't your starting point. Truly. There are better first steps, and this will mean more to you later.</p>
-      <p>This is built for the woman who has done <strong>everything</strong>… and is still standing one step away from the life she can already see.</p>
+      <p>This is built for the person who has done <strong>everything</strong>… and is still one step away from the life they can already see.</p>
       <p>If that's you — you don't need more information. You need forty minutes that start in the right place.</p>
     </div>
   </div>
@@ -516,7 +519,7 @@
 <section class="ps prose">
   <div class="container-narrow reveal">
     <p class="label">P.S.</p>
-    <p>D.'s thermostat didn't move during a breakthrough seminar or a mountaintop meditation. It moved in her kitchen, over a jar of peanut butter — an ordinary moment where she watched herself respond from a completely different nervous system.</p>
+    <p>Dianne's thermostat didn't move during a breakthrough seminar or a mountaintop meditation. It moved in her kitchen, over a jar of peanut butter — an ordinary moment where she watched herself respond from a completely different nervous system.</p>
     <p>That's what this work looks like when it's real. Not fireworks. Just a Tuesday where the old reaction… doesn't show up.</p>
     <p><strong>40 minutes. $27. Before dinner.</strong></p>
     <div class="mini-cta">
@@ -537,5 +540,18 @@
   document.querySelectorAll('.reveal').forEach(el => io.observe(el));
 </script>
 
+<script>
+  // Quiz traffic arrives with ?veto=visibility, loyalty or ease. Greet them by their veto.
+  (function () {
+    var lines = {
+      visibility: "You just found out your body runs the Visibility Veto. Here’s what that does to your income. Every time a bigger number would mean being seen at that size, your body pulls you back to the old one. This is where you find that number and feel it move.",
+      loyalty: "You just found out your body runs the Loyalty Veto. Here’s what that does to your income. Every time it would carry you past the people you love, your body brings it back down. This is where you find that number and feel it move.",
+      ease: "You just found out your body runs the Ease Veto. Here’s what that does to your income. Every time money starts coming in easily, your body finds a way to make it hard again. This is where you find that number and feel it move."
+    };
+    var v = (new URLSearchParams(location.search).get("veto") || "").toLowerCase();
+    var el = document.getElementById("veto-hello");
+    if (el && lines.hasOwnProperty(v)) { el.textContent = lines[v]; el.hidden = false; }
+  })();
+</script>
 </body>
 </html>
